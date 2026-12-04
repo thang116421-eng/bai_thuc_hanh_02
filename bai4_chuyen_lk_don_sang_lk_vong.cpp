@@ -26,16 +26,20 @@ void insert_Head(LList *L,Data x){
 	Node *pp=(Node*)malloc(sizeof(Node));
 	
 	pp->infor=x;
-	pp->link=L->pHead;
-	L->pHead=pp;
-	if(L->pTail==NULL){
+	if(L->pHead=NULL){
+		L->pHead=pp;
 		L->pTail=pp;
+		pp->link=pp;
+	}else{
+		pp->link=L->pHead;
+		L->pHead=pp;
+		L->ptail->link=L->pHead;
 	}
-	L->spt++;
+	L->spt++
 }
 
 void Nhap(Data*x){
-	printf("Nhâp mã sinh viên: ");
+	printf("NhÃ¢p mÃ£ sinh viÃªn: ");
 	scanf("%d ",&x->masv);
 	if(x->masv>0){
 		printf("Nhap ho ten: ");
@@ -57,10 +61,10 @@ void duyetds(LList L){
 		printf("Danh sach rong!\n");
 		return;
 	}
-	while(pp!=NULL){
-		in(pp->infor);
+	do{
+		in(p->infor);
 		pp=pp->link;
-	}
+	}while(pp!=L.pHead);
 	
 }
 void freeList(LList*L){
